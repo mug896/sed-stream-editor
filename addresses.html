@@ -595,14 +595,14 @@ $ sed -n <span class="hljs-string">&apos;10,/END/p&apos;</span>
 $ sed -n <span class="hljs-string">&apos;/MIDDLE/,$p&apos;</span>
 
 <span class="hljs-comment"># 2&#xBC88; &#xBD80;&#xD130; 4&#xBC88; &#xB77C;&#xC778;&#xAE4C;&#xC9C0;&#xB9CC; [0-9] &#xB97C; X &#xB85C; &#xCE58;&#xD658; </span>
-$ cat &lt;&lt;\--- | sed <span class="hljs-string">&apos;2,4 s/[0-9]/X/g&apos;</span>
+$ cat &lt;&lt;\@ | sed <span class="hljs-string">&apos;2,4 s/[0-9]/X/g&apos;</span>
 <span class="hljs-number">11</span>
 <span class="hljs-number">22</span>
 <span class="hljs-number">33</span>
 <span class="hljs-number">44</span>
 <span class="hljs-number">55</span>
 <span class="hljs-number">66</span>
----
+@
 <span class="hljs-number">11</span>
 XX
 XX
@@ -610,14 +610,14 @@ XX
 <span class="hljs-number">55</span>
 <span class="hljs-number">66</span>
 
-$ cat &lt;&lt;\--- | sed -n <span class="hljs-string">&apos;/[0-9]/,/[0-9]/p&apos;</span>
+$ cat &lt;&lt;\@ | sed -n <span class="hljs-string">&apos;/[0-9]/,/[0-9]/p&apos;</span>
 AA
 <span class="hljs-number">11</span>
 BB            
 <span class="hljs-number">22</span>               
 CC                   <span class="hljs-comment"># &apos;CC&apos; &#xAC00; &#xBE60;&#xC84C;&#xACE0; &apos;33&apos;, &apos;DD&apos; &#xAE4C;&#xC9C0; &#xD504;&#xB9B0;&#xD2B8; &#xB429;&#xB2C8;&#xB2E4;.</span>
----                  <span class="hljs-comment"># &#xD56D;&#xC0C1; sed &#xB294; stream editor &#xB77C;&#xB294; &#xC0DD;&#xAC01;&#xC744; &#xAC00;&#xC9C0;&#xACE0; &#xC788;&#xC5B4;&#xC57C; &#xD569;&#xB2C8;&#xB2E4;.</span>
-<span class="hljs-number">11</span>                   $ cat &lt;&lt;\--- | sed -n <span class="hljs-string">&apos;/[0-9]/,/[0-9]/p&apos;</span>
+@                    <span class="hljs-comment"># &#xD56D;&#xC0C1; sed &#xB294; stream editor &#xB77C;&#xB294; &#xC0DD;&#xAC01;&#xC744; &#xAC00;&#xC9C0;&#xACE0; &#xC788;&#xC5B4;&#xC57C; &#xD569;&#xB2C8;&#xB2E4;.</span>
+<span class="hljs-number">11</span>                   $ cat &lt;&lt;\@ | sed -n <span class="hljs-string">&apos;/[0-9]/,/[0-9]/p&apos;</span>
 BB                   AA
 <span class="hljs-number">22</span>                   <span class="hljs-number">11</span>
                      BB
@@ -625,7 +625,7 @@ BB                   AA
                      CC
                      <span class="hljs-number">33</span>
                      DD
-                     ---
+                     @
                      <span class="hljs-number">11</span>
                      BB
                      <span class="hljs-number">22</span>
@@ -640,14 +640,14 @@ $ seq <span class="hljs-number">10</span> | sed -n <span class="hljs-string">&ap
 <span class="hljs-number">4</span>
 <span class="hljs-number">5</span>
 
-$ cat &lt;&lt;\--- | sed -n <span class="hljs-string">&apos;/MIDDLE/,+2p&apos;</span>        $ cat &lt;&lt;\--- | sed <span class="hljs-string">&apos;/MIDDLE/,+2d&apos;</span>
+$ cat &lt;&lt;\@ | sed -n <span class="hljs-string">&apos;/MIDDLE/,+2p&apos;</span>          $ cat &lt;&lt;\@ | sed <span class="hljs-string">&apos;/MIDDLE/,+2d&apos;</span>
 <span class="hljs-number">111</span>                                         <span class="hljs-number">111</span>
 <span class="hljs-number">222</span>                                         <span class="hljs-number">222</span>
 MIDDLE                                      MIDDLE
 <span class="hljs-number">333</span>                                         <span class="hljs-number">333</span>
 <span class="hljs-number">444</span>                                         <span class="hljs-number">444</span>
 <span class="hljs-number">555</span>                                         <span class="hljs-number">555</span>
----                                         ---
+@                                           @
 MIDDLE                                      <span class="hljs-number">111</span>
 <span class="hljs-number">333</span>                                         <span class="hljs-number">222</span>
 <span class="hljs-number">444</span>                                         <span class="hljs-number">555</span>
